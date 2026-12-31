@@ -74,6 +74,7 @@
 - [Accessibility](design-documentation/accessibility/index.md)
   - [Background](design-documentation/accessibility/background.md)
   - [Servo accessibility for embedders](design-documentation/accessibility/for-embedders.md)
+  - [Servoshell accessibility](design-documentation/accessibility/servoshell.md)
   - [WebView accessibility internals](design-documentation/accessibility/webview-internals.md)
   - [Generating accessibility trees for web content](design-documentation/accessibility/tree.md)
 - [Compositor\*](design-documentation/compositor.md)

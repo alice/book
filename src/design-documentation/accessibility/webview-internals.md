@@ -9,7 +9,7 @@ This tree is created when accessibility is activated for the pipeline, and updat
 Any changes to the tree are captured in a `TreeUpdate`, which is sent to the embedder.
 
 > [!NOTE]
-> We currently don't support accessibility trees in IFrames.
+> We currently don't support accessibility trees in IFrames ([#51214](https://github.com/servo/servo/issues/51214)).
 
 ## WebView subtree
 
