@@ -13,6 +13,8 @@ The WebView's `TreeId` can also be accessed via the [`accesskit_tree_id()`](http
 This influenced our decision to change activation from a Servo method to a WebView method in [#43029](https://github.com/servo/servo/pull/43029).
 -->
 
+## Receiving `TreeUpdate`s from a `WebView`
+
 Once accessibility is active for the WebView, it will begin to emit `TreeUpdate`s via the [`WebViewDelegate::notify_accessibility_tree_update()`](https://doc.servo.org/servo/trait.WebViewDelegate.html#method.notify_accessibility_tree_update) method.
 Once the graft node has been created, these `TreeUpdate`s can be forwarded directly to the AccessKit adapter.
 
@@ -23,7 +25,10 @@ Servo manages subtrees within the `WebView`'s accessibility tree; the embedder o
 
 ![Diagram showing the data flow between the embedder, the WebView and accesskit as described above.](../../images/embedder-accessibility-data-flow.svg)
 
-> [!NOTE]
-> The updates from the `WebView` are currently one-way: we don't yet support [`ActionRequest`](https://docs.rs/accesskit/latest/accesskit/struct.ActionRequest.html)s.
-
 Per-`WebView` accessibility activation was added in [#42309](https://github.com/servo/servo/pull/43029).
+
+## Forwarding `ActionRequest`s to Servo
+
+When an adapter notifies the embedding application of an [`ActionRequest`](background.md#actions), the embedder can call [`Servo::forward_accessibility_action()`](https://doc.servo.org/servo/struct.Servo.html#method.forward_accessibility_action) for any action whose [`target_tree`](https://docs.rs/accesskit/latest/accesskit/struct.ActionRequest.html#structfield.target_tree) corresponds to an AccessKit tree which is managed by Servo rather than the embedding application.
+
+This method is on `Servo`, rather than `WebView`, so that Servo can forward the request directly to the appropriate [`Pipeline`](https://doc.servo.org/servo_constellation/pipeline/struct.Pipeline.html). This is because the `TreeId` value in the `ActionRequest`'s `target_tree` will be the `TreeId` for the `Pipeline` (i.e. for the web document), rather than the `WebView`, so the embedding application woudn't be able to determine straightforwardly which `WebView` the request should be sent to.

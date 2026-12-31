@@ -6,7 +6,7 @@ This section contains information on the design of Servo's accessibility system.
 
 **[Servo accessibility for embedders](for-embedders.md)** explains the embedder APIs for activating accessibility and consuming accessibility information produced by Servo.
 
-**[(TODO) servoshell accessibility](servoshell.md)** will describe how we use the embedder API to embed Servo's accessibility trees in the servoshell application.
+**[Servoshell accessibility](servoshell.md)** describes how we use the embedder API to embed Servo's accessibility trees in the servoshell application.
 
 **[WebView accessibility internals](webview-internals.md)** explains how accessibility activation for a particular webview is implemented.
 
