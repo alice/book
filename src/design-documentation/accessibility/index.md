@@ -12,7 +12,7 @@ This section contains information on the design of Servo's accessibility system.
 
 **[Generating accessibility trees for web content](tree.md)** explains how the tree for a particular web page is created and updated.
 
-**[(TODO) Servo accessibility tree testing](testing.md)** will describe how we test the correctness of our accessibility tree implementation.
+**[Servo accessibility tree testing](testing.md)** describes how we test the correctness of our accessibility tree implementation.
 
 ## `accessibility_enabled` pref
 

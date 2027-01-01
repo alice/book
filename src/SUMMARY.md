@@ -77,6 +77,7 @@
   - [Servoshell accessibility](design-documentation/accessibility/servoshell.md)
   - [WebView accessibility internals](design-documentation/accessibility/webview-internals.md)
   - [Generating accessibility trees for web content](design-documentation/accessibility/tree.md)
+  - [Testing](design-documentation/accessibility/testing.md)
 - [Compositor\*](design-documentation/compositor.md)
 - [Canvas](design-documentation/canvas.md)
 - [WebXR](design-documentation/webxr.md)
